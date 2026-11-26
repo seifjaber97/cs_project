@@ -64,7 +64,9 @@ data_sex <- list(Female = combine(D_Female, E_Female),
                  Male   = combine(D_Male,   E_Male))
 
 #step 1 keeps every population observed in 1960
-#year up to 2019: a_x: average over the years used, and b_x: estimated from the changes over those years, so a common period is needed
+#year up to 2019: 
+#a_x: average over the years used
+#b_x: estimated from the changes over those years
 
 n_years <- tapply(data_sex$Female$Year, data_sex$Female$PopName,
                   function(y) length(unique(y)))
@@ -215,5 +217,5 @@ cat("\ndone: mortality_clean.rds and step2_diagnostics.pdf\n")
 #it was just to check
 #mort <- readRDS("/Users/albertzorka/Desktop/MSc/1.st semester/Computational_Statistics/mortality_clean.rds")
 
-#names(mort)                 # the 31 populations
-#mort$HUN$Male$D[1:5, 1:5]   # first ages and years
+#names(mort)                 
+#mort$HUN$Male$D[1:5, 1:5]   
