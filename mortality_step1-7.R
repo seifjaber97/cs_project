@@ -612,13 +612,6 @@ cat("\ndone: points 6 tables (csv) and points6_heatmaps.pdf\n")
 # run on its own:
 #   points1-5_estimates.rds, mortality_clean.rds,
 #   points6_all_tests.csv, points6_summary.csv, points6_vs_average.csv
-#
-# It produces, for the policy discussion:
-#   (a) the retirement-age window (60, 65, 70) comparison of Hungarian a_x
-#       and b_x with the other populations, with significance flags;
-#   (b) a "where are improvements concentrated" measure, i.e. how much of
-#       the total b_x mass falls in the retirement window, per population;
-#   (c) two policy-oriented figures.
 
 est  <- readRDS("points1-5_estimates.rds")
 mort <- readRDS("mortality_clean.rds")
@@ -638,15 +631,6 @@ window_hi    <- 75
 # -----------------------------------------------------------------
 # 7a: retirement-age table, Hungary vs the rest
 # -----------------------------------------------------------------
-# For each sex, age in ret_ages and parameter (a_x, b_x):
-#   - Hungarian estimate and its 95% CI (from the Hessian SEs)
-#   - median and 10-90% range of the other populations
-#   - number of other populations from which Hungary differs at 5% / 1%
-#     (Holm-adjusted, taken from the point-6 tests)
-#   - direction of the Hungarian deviation (higher / lower)
-#
-# The CI uses the normal approximation already used in point 5, which is
-# justified by the parametric bootstrap check done there.
 
 tests6 <- read.csv("points6_all_tests.csv", stringsAsFactors = FALSE)
 z95    <- qnorm(0.975)
@@ -697,15 +681,6 @@ write.csv(ret_table, "point7_retirement_table.csv", row.names = FALSE)
 # -----------------------------------------------------------------
 # 7b: where are mortality improvements concentrated?
 # -----------------------------------------------------------------
-# b_x is a loading on k_t, normalised to sum to 1 over ages. A population
-# whose b_x mass sits at 55-75 will see its mortality improvements land
-# exactly where pension payments are made, which is the fiscally costly
-# case. We measure:
-#   b_window  = sum of b_x over the 55-75 window (share of total loading)
-#   b_peak_age = age at which b_x is maximal (where improvements bite most)
-#   a_ret      = a_x at 65 (baseline log-mortality at retirement)
-#   rank_b_window = rank of b_window among all populations (1 = most
-#                   concentrated in the retirement window)
 
 win_idx <- which(ages >= window_lo & ages <= window_hi)
 
